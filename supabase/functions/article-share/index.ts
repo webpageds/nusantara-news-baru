@@ -14,9 +14,11 @@ function safeImage(value: unknown): string {
     // Blogger/Blogspot uploads and public Supabase Storage URLs are direct image hosts.
     // Keep the complete URL (including Blogger's sizing parameters) for WhatsApp crawlers.
     const host = image.hostname.toLowerCase();
+    // Accept Blogger image CDN variants, including numbered bp.blogspot.com
+    // and lh*.googleusercontent.com URLs copied from Blogger posts.
     const directImageHost = host === "blogger.googleusercontent.com" ||
       host === "bp.blogspot.com" || host.endsWith(".blogspot.com") ||
-      host.endsWith(".supabase.co");
+      host.endsWith(".googleusercontent.com");
     const ext = image.pathname.toLowerCase().split(".").pop() || "";
     const knownImage = ["jpg", "jpeg", "png", "webp", "avif", "gif"].includes(ext);
     if (!directImageHost && !knownImage && !image.pathname.includes("/storage/v1/object/public/")) return FALLBACK_IMAGE;
